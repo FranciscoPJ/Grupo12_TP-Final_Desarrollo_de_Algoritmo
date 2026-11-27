@@ -1,0 +1,5 @@
+# Archivos compilados de Java
+*.class
+
+# Carpeta de compilacion
+bin/
