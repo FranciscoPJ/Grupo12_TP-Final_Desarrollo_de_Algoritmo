@@ -1,4 +1,4 @@
-package tp.modelo;
+package modelo;
 public class Ciudad {
     private  Sector[][] sectores;
     public Ciudad(int filas,int columnas){

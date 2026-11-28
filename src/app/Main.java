@@ -1,7 +1,7 @@
-package tp.app;
-import tp.modelo.*;
-import tp.datos.DatosIniciales;
-import tp.algoritmos.*;
+package app;
+import modelo.*;
+import datos.DatosIniciales;
+import algoritmos.*;
 
 import java.util.Random;
 import java.util.Scanner;
