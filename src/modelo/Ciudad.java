@@ -2,12 +2,14 @@ package modelo;
 
 public class Ciudad {
     private Sector[][] sectores;
+    private String ultimoInforme;
 
     public Ciudad(int filas, int columnas) {
         if (filas <= 0 || columnas <= 0)
             throw new IllegalArgumentException("Dimensiones inválidas");
 
         this.sectores = new Sector[filas][columnas];
+        this.ultimoInforme = "";
 
         for (int i = 0; i < filas; i++) {
             for (int j = 0; j < columnas; j++) {
@@ -22,6 +24,14 @@ public class Ciudad {
 
     public int getColumnas() {
         return this.sectores[0].length;
+    }
+
+    public String getUltimoInforme() {
+        return this.ultimoInforme;
+    }
+
+    private void setUltimoInforme(String inf) {
+        this.ultimoInforme = inf;
     }
 
     public boolean posicionValida(int fila, int columna) {
@@ -185,5 +195,105 @@ public class Ciudad {
     }
 
     public void informeGeneral() {
+
+        int[] tesorosFila = tesorosPorFila();
+        int[] trampasFila = trampasPorFila();
+        int[] tesorosColumna = tesorosPorColumna();
+        int[] trampasColumna = trampasPorColumna();
+
+        String texto = "\n";
+
+        texto = texto + "Dimensiones: " + getFilas()
+                + " filas x " + getColumnas() + " columnas\n";
+
+        texto = texto + "\nDetalle por fila\n";
+
+        for (int fil = 0; fil < tesorosFila.length; fil++) {
+
+            texto = texto + "Fila " + fil;
+
+            if (fil < 10) {
+                texto = texto + " ";
+            }
+
+            texto = texto + " | Tesoros: " + tesorosFila[fil]
+                    + " | Trampas: " + trampasFila[fil] + "\n";
+        }
+
+        texto = texto + "\nDetalle por columna\n";
+
+        for (int col = 0; col < tesorosColumna.length; col++) {
+
+            texto = texto + "Columna " + col;
+
+            if (col < 10) {
+                texto = texto + " ";
+            }
+
+            texto = texto + " | Tesoros: " + tesorosColumna[col]
+                    + " | Trampas: " + trampasColumna[col] + "\n";
+        }
+
+        texto = texto + "\nResumen de la ciudad\n";
+
+        texto = texto + "Total de tesoros: "
+                + contarTesoros() + "\n";
+
+        texto = texto + "Total de trampas: "
+                + contarTrampas() + "\n";
+
+        texto = texto + "Celdas transitables: "
+                + contarTransitables() + "\n";
+
+        texto = texto + "Fila con más tesoros es la número: "
+                + filaConMasTesoros() + "\n";
+
+        texto = texto + "Columna con más tesoros es la número: "
+                + columnaConMasTesoros() + "\n";
+
+        setUltimoInforme(texto);
+
+    }
+
+    public static Ciudad crearCiudadPersonalizada(int filas, int columnas) {
+
+        Ciudad ciudad = new Ciudad(filas, columnas);
+
+        for (int fil = 0; fil < filas; fil++) {
+            for (int col = 0; col < columnas; col++) {
+
+                boolean muroHorizontal = (fil == 10 || fil == 20);
+
+                boolean muroVertical = (col == 9 || col == 19 || col == 29 || col == 39)
+                        && fil % 10 != 5;
+
+                boolean obstaculo = (fil * 7 + col * 11) % 23 == 0
+                        && fil % 10 != 5
+                        && col != 2 && col != 12 && col != 22
+                        && col != 32 && col != 42;
+
+                Sector sector;
+
+                if (muroHorizontal || muroVertical || obstaculo) {
+                    sector = null;
+
+                } else if (col == 2 && (fil == 5 || fil == 15 || fil == 25)) {
+                    sector = new Sector(Sector.INICIO, 0);
+
+                } else if ((fil * 17 + col * 13) % 37 == 0) {
+                    sector = new Sector(Sector.TESORO, 10);
+
+                } else if ((fil * 19 + col * 7) % 29 == 0) {
+                    sector = new Sector(Sector.TRAMPA, 4);
+
+                } else {
+                    sector = new Sector(Sector.LIBRE, 0);
+                }
+
+                ciudad.modificar(fil, col, sector);
+            }
+        }
+
+        return ciudad;
     }
 }
