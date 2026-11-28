@@ -12,10 +12,13 @@ public class Main {
         Scanner teclado=new Scanner(System.in);
         int opcion;
         do{
-            System.out.println("\n1. Mostrar Mapa  2. Informe  3. Explorar  4. Ordenar  0. Salir");
+            System.out.println("1. Mostrar Mapa");
+            System.out.println("2. Informe");
+            System.out.println("3. Explorar");
+            System.out.println("4. Ordenar");
+            System.out.println("0. Salir");
             System.out.print("Opción: ");
-            if(!teclado.hasNextInt()){teclado.nextLine();continue;}
-            opcion=teclado.nextInt();
+            opcion=leerEntero(teclado, "Opción: ", 0, 4);
             switch(opcion){
                 case 1 :
                      ciudad.mostrarMapa();
@@ -37,28 +40,46 @@ public class Main {
             }
         }while(opcion!=0);
     }
+
+
+
+    public static Ciudad crearCiudad(){
+        /* COMPLETAR */
+    }
+
+    public static Explorador[] crearExploradores(){
+        //COMPLETAR 
+    }
+
+
+    private static int leerEntero(Scanner teclado, String mensaje, int min, int max){
+        while(true){
+            System.out.println(mensaje);
+            if(teclado.hasNextInt()){
+                int valor = teclado.nextInt();
+                teclado.nextLine();
+                if(valor>=min && valor<=max){
+                    return valor;
+                }
+            }else{
+                teclado.nextLine();
+            }
+            System.out.println("Error: debe ingresar un número entre " + min + " y " + max);
+        }
+    }
+
+
+    public static Expedicion explorar(Ciudad ciudad,Explorador explorador,int idExpedicion){
+            // TODO: crear boolean[][] visitadas, medir con System.nanoTime(),
+            // llamar al auxiliar recursivo y construir Expedicion.
+            throw new UnsupportedOperationException("TODO explorar");
+    }
+    /** El auxiliar debe incluir casos base y cuatro llamadas recursivas. */
+    private static int explorarDesde(Ciudad ciudad,Explorador explorador,boolean[][] visitadas,int fila,int columna,int[] contadorVisitadas){
+        // TODO: contar tesoros, registrar trampas y contar celdas visitadas.
+        throw new UnsupportedOperationException("TODO explorarDesde");
+    }
+
+
+
 }
-
-
-public static Ciudad crearCiudad(){
-    /* COMPLETAR */
-}
-
-public static Explorador[] crearExploradores()
- {
-    //COMPLETAR 
- }
-
- public static Expedicion explorar(Ciudad ciudad,Explorador explorador,int idExpedicion){
-        // TODO: crear boolean[][] visitadas, medir con System.nanoTime(),
-        // llamar al auxiliar recursivo y construir Expedicion.
-        throw new UnsupportedOperationException("TODO explorar");
-}
-/** El auxiliar debe incluir casos base y cuatro llamadas recursivas. */
-private static int explorarDesde(Ciudad ciudad,Explorador explorador,boolean[][] visitadas,int fila,int columna,int[] contadorVisitadas){
-    // TODO: contar tesoros, registrar trampas y contar celdas visitadas.
-    throw new UnsupportedOperationException("TODO explorarDesde");
-}
-
-
-
