@@ -3,23 +3,29 @@ public class Ciudad {
     private  Sector[][] sectores;
     public Ciudad(int filas,int columnas){
         if(filas<=0||columnas<=0)throw new IllegalArgumentException("Dimensiones inválidas");
-
-        //TO DO: Crear la matriz de sectores y poblarla con los sectores
-        //sectores=new Sector[filas][columnas];
+        this.filas = filas;
+        this.columnas = columnas;
+        this.sectores = new Sector[filas][columnas];
+        for(int i=0; i<filas; i++){
+            for(int j=0; j<columnas; j++){
+                this.sectores[i][j] = new Sector(Sector.LIBRE, 0);
+            }
+        }
+        //de momento esto llena la ciudad de espacios libres
     }
-    public int getFilas()
-    {
-        //Completar
+    public int getFilas(){
+        return this.filas;
     }
-    public int getColumnas()
-    {
-        //Completar
+    public int getColumnas(){
+        return this.columnas;
 
     }
     public boolean posicionValida(int fila,int columna){
-       //Devuelve si el elemento en la poscion de la fila y la columna es una posicion
-       // válida dentro de la matriz;
-
+        boolean valida = false;
+        if((fila >= 0 && fila < getFilas()) && (columna >= 0 && columna < getColumnas())){
+            valida = true;
+        }
+        return valida;
     }
 
     public Sector getSector(int fila,int columna){
@@ -28,65 +34,146 @@ public class Ciudad {
     }
 
     public void modificar(int fila,int columna,Sector sector){
-        // TO DO: validar posición y asignar nuevo tipo.
-        // Recordar que null representa muro.
-        
+        if(!posicionValida(fila,columna))throw new IndexOutOfBoundsException();
+        this.sectores[fila][columna] = sector;
     }
     public boolean esTransitable(int fila,int columna){
-        // TO DO: fuera de rango o muro devuelve false.
-        
+        boolean transitable = false;
+        if(posicionValida(fila, columna) && this.sectores[fila][columna] != null){
+            transitable = true;
+        }
+        return transitable;
     }
 
-    public int contarTesoros()
-    {
-        //TO DO contar todos los tesoros;
+    public int contarTesoros(){
+        int total = 0;
+        for(int i=0; i<getFilas(); i++){
+            for(int j=0; j<getColumnas(); j++){
+                if(this.sectores[i][j] != null && this.sectores[i][j].esTesoro()){
+                    total++;
+                }
+            }
+        }
+        return total;
     }
 
-    public int contarTrampas()
-    {
-        //TO DO contar todas las Trampas
+    public int contarTrampas(){
+        int total = 0;
+        for(int i=0; i<getFilas(); i++){
+            for(int j=0; j<getColumnas(); j++){
+                if(this.sectores[i][j] != null && this.sectores[i][j].esTrampa()){
+                    total++;
+                }
+            }
+        }
+        return total;
     }
 
-    public int contarTransitables()
-    {
-       //TO DO contar todos los lugares Transitables
+    public int contarTransitables(){
+       int total = 0;
+        for(int i=0; i<getFilas(); i++){
+            for(int j=0; j<getColumnas(); j++){
+                if(this.sectores[i][j] != null){
+                    total++;
+                }
+            }
+        }
+        return total;
     }
 
     public int[] tesorosPorFila(){
-        //devuelve un arreglo con la cantidad de tesoros en cada fila
+        int[] tesFil = new int[getFilas()];
+        for(int i=0; i<getFilas(); i++){
+            for(int j=0; j<getColumnas(); j++){
+                if(this.sectores[i][j] != null && this.sectores[i][j].esTesoro()){
+                    tesFil[i]++;
+                }
+            }
+        }
+        return tesFil;
     }
 
     public int[] tesorosPorColumna(){
-        //Devuelve un arreglo con la cantidad de tesoros en cada columna
+        int[] tesCol = new int[getColumnas()];
+        for(int i=0; i<getFilas(); i++){
+            for(int j=0; j<getColumnas(); j++){
+                if(this.sectores[i][j] != null && this.sectores[i][j].esTesoro()){
+                    tesCol[j]++;
+                }
+            }
+        }
+        return tesCol;
     }
 
     public int[] trampasPorFila(){
-         //Devuelve un arreglo con la cantidad de trampas por fila
+        int[] tramFil = new int[getFilas()];
+        for(int i=0; i<getFilas(); i++){
+            for(int j=0; j<getColumnas(); j++){
+                if(this.sectores[i][j] != null && this.sectores[i][j].esTrampa()){
+                    tramFil[i]++;
+                }
+            }
+        }
+        return tramFil;
     }
 
     public int[] trampasPorColumna(){
-         //Devuelve un arreglo con la cantidad de trampas por columna
+        int[] tramCol = new int[getColumnas()];
+        for(int i=0; i<getFilas(); i++){
+            for(int j=0; j<getColumnas(); j++){
+                if(this.sectores[i][j] != null && this.sectores[i][j].esTrampa()){
+                    tramCol[j]++;
+                }
+            }
+        }
+        return tramCol;
     }
 
     /** En caso de empate devolver el índice menor; si no hay tesoros, devolver 0. */
     public int filaConMasTesoros(){
-        //Devuelve el indice de la fila con mas tesoros
+        int[] tesorosPorFila = tesorosPorFila();
+        int mayor = 0;
+        for(int i=0; i<getFilas(); i++){
+            if(tesorosPorFila[i] > tesorosPorFila[mayor]){
+                mayor = i;
+            }
+        }
+        return mayor;
     }
 
     public int columnaConMasTesoros(){
-        //Devuelve el índice de la columna con mas tesoros
+        int[] tesorosPorColumna = tesorosPorColumna();
+        int mayor = 0;
+        for(int i=0; i<getColumnas(); i++){
+            if(tesorosPorColumna[i] > tesorosPorColumna[mayor]){
+                mayor = i;
+            }
+        }
+        return mayor;
     }
     
 
     public void  mostrarMapa(){
-        //Imprime por pantalla la matriz de la ciudad
-        //Ver que métodos ya existentes pueden utilizar y completar lo que falte.
-        //Por si lo necesitan: un emoji para los muros: "⬛" 
-
+        for(int i=0; i<getFilas(); i++){
+            for(int j=0; j<getColumnas(); j++){
+                if(this.sectores[i][j] == null){
+                    System.out.print("⬛");
+                }else{
+                    System.out.print(this.sectores[i][j].getEmoji());
+                }
+            }
+            System.out.println();
+        }
     }
 
     public Ciudad clonar(){
-        //Retorna una ciudad que es una copia de la ciudad actual.
+        Ciudad copia = new Ciudad(getFilas(), getColumnas());
+        for(int i=0; i<getFilas(); i++){
+            for(int j=0; j<getColumnas(); j++){
+                copia.modificar(i, j, this.sectores[i][j]);
+            }
+        }
+        return copia;
     }
 
     public void informeGeneral(){}
