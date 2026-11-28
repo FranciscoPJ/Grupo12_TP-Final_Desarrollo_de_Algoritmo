@@ -1,11 +1,15 @@
-package tp.datos;
+package datos;
+
 import java.util.Random;
-import tp.modelo.*;
+import modelo.*;
+
 public final class DatosIniciales {
-    private DatosIniciales(){}
+    private DatosIniciales() {
+    }
+
     /** Datos deterministas; -1 representa muro. */
-        public static Ciudad crearCiudad(){
-             final int FILAS = 30;
+    public static Ciudad crearCiudad() {
+        final int FILAS = 30;
         final int COLUMNAS = 50;
 
         Ciudad ciudad = new Ciudad(FILAS, COLUMNAS);
@@ -16,31 +20,27 @@ public final class DatosIniciales {
                 int tipo;
 
                 // Muros horizontales que separan tres zonas
-                boolean muroHorizontal =
-                        (f == 10 || f == 20);
+                boolean muroHorizontal = (f == 10 || f == 20);
 
                 // Muros verticales con pasajes
-                boolean muroVertical =
-                        (c == 9 || c == 19 ||
+                boolean muroVertical = (c == 9 || c == 19 ||
                         c == 29 || c == 39)
                         && f % 10 != 5;
 
                 // Obstáculos adicionales distribuidos
                 // de manera determinística
-                boolean obstaculo =
-                        (f * 7 + c * 11) % 23 == 0
+                boolean obstaculo = (f * 7 + c * 11) % 23 == 0
                         && f % 10 != 5
                         && c != 2 && c != 12
                         && c != 22 && c != 32
                         && c != 42;
 
                 if (muroHorizontal ||
-                    muroVertical || obstaculo) {
+                        muroVertical || obstaculo) {
 
                     tipo = -1; // Muro
 
-                } else if (
-                        (f == 5  && c == 2) ||
+                } else if ((f == 5 && c == 2) ||
                         (f == 15 && c == 2) ||
                         (f == 25 && c == 2)) {
 
@@ -60,38 +60,38 @@ public final class DatosIniciales {
                 }
 
                 ciudad.modificar(
-                    f, c,
-                    tipo == -1 ? null :
-                        new Sector(
-                            tipo,
-                            tipo == 2 ? 10 :
-                            tipo == 3 ? 4 : 0
-                        )
-                );
+                        f, c,
+                        tipo == -1 ? null
+                                : new Sector(
+                                        tipo,
+                                        tipo == 2 ? 10 : tipo == 3 ? 4 : 0));
             }
         }
 
         return ciudad;
     }
-    
+
     public static Explorador[] crearExploradores() {
 
-    Explorador[] exploradores = new Explorador[5];
+        Explorador[] exploradores = new Explorador[5];
 
-    exploradores[0] = new Explorador(1, "Indiana", 5, 2);
-    exploradores[1] = new Explorador(2, "Lara", 15, 2);
-    exploradores[2] = new Explorador(3, "Nathan", 25, 2);
-    exploradores[3] = new Explorador(4, "Elena", 5, 22);
-    exploradores[4] = new Explorador(5, "Alex", 15, 42);
+        exploradores[0] = new Explorador(1, "Indiana", 5, 2);
+        exploradores[1] = new Explorador(2, "Lara", 15, 2);
+        exploradores[2] = new Explorador(3, "Nathan", 25, 2);
+        exploradores[3] = new Explorador(4, "Elena", 5, 22);
+        exploradores[4] = new Explorador(5, "Alex", 15, 42);
 
-    return exploradores;
+        return exploradores;
     }
 
-
-    public static Expedicion[] crearExpediciones(int cantidad,long semilla){
-        if(cantidad<0)throw new IllegalArgumentException();
-        Random r=new Random(semilla);Expedicion[] datos=new Expedicion[cantidad];
-        for(int i=0;i<cantidad;i++)datos[i]=new Expedicion(i+1,1,r.nextInt(50),r.nextInt(200)+1,r.nextInt(500)-100,r.nextInt(1000000)+1);
+    public static Expedicion[] crearExpediciones(int cantidad, long semilla) {
+        if (cantidad < 0)
+            throw new IllegalArgumentException();
+        Random r = new Random(semilla);
+        Expedicion[] datos = new Expedicion[cantidad];
+        for (int i = 0; i < cantidad; i++)
+            datos[i] = new Expedicion(i + 1, 1, r.nextInt(50), r.nextInt(200) + 1, r.nextInt(500) - 100,
+                    r.nextInt(1000000) + 1);
         return datos;
     }
 }
