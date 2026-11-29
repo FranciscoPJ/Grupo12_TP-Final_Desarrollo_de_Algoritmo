@@ -245,37 +245,28 @@ public class Main {
         return totalMilisegundos / repeticiones;
     }
 
-    // case 5 parte 2
-    // Muestra los resultado
-    public static void mostrarPromedios(Expedicion[] arr, String ordenInicial) {
-
-        double msSeleccion = medirPromedioMs(arr, Ordenamientos.PUNTAJE, true);
-
-        double msQuickSort = medirPromedioMs(arr, Ordenamientos.PUNTAJE, false);
-
-        System.out.printf("%-12d | %-13s | %-14.6f | %-15.6f%n",
-                arr.length, ordenInicial, msSeleccion, msQuickSort);
-    }
-
     // case 5 parte 1
     // Genera y prepara las muestras.
     public static void testeoExpediciones() {
 
         int[] cantidades = { 100, 500, 1000, 2000, 5000 };
+        String[] situaciones = { "ordenados", "inversos", "desordenados" };
 
-        System.out.println("");
-        System.out.printf("%-12s | %-13s | %-14s | %-15s%n",
-                "Expediciones", "Orden inicial", "Selección (ms)", "Quick Sort (ms)");
+        double[][] msSeleccion = new double[situaciones.length][cantidades.length];
+        double[][] msQuickSort = new double[situaciones.length][cantidades.length];
+
         for (int i = 0; i < cantidades.length; i++) {
 
             Expedicion[] muestra = DatosIniciales.crearExpediciones(cantidades[i], 2026);
 
             // Datos desordenados
-            mostrarPromedios(muestra, "Desordenado");
+            msSeleccion[2][i] = medirPromedioMs(muestra, Ordenamientos.PUNTAJE, true);
+            msQuickSort[2][i] = medirPromedioMs(muestra, Ordenamientos.PUNTAJE, false);
 
             // Datos ordenados
             Ordenamientos.ordenarDivideVenceras(muestra, Ordenamientos.PUNTAJE);
-            mostrarPromedios(muestra, "Ordenado");
+            msSeleccion[0][i] = medirPromedioMs(muestra, Ordenamientos.PUNTAJE, true);
+            msQuickSort[0][i] = medirPromedioMs(muestra, Ordenamientos.PUNTAJE, false);
 
             // Datos en orden inverso
             Expedicion[] inversa = new Expedicion[muestra.length];
@@ -284,7 +275,19 @@ public class Main {
                 inversa[pos] = muestra[muestra.length - 1 - pos];
             }
 
-            mostrarPromedios(inversa, "Inverso");
+            msSeleccion[1][i] = medirPromedioMs(inversa, Ordenamientos.PUNTAJE, true);
+            msQuickSort[1][i] = medirPromedioMs(inversa, Ordenamientos.PUNTAJE, false);
+        }
+
+        //Muestra una tabla por situacion
+        for(int s=0; s<situaciones.length; s++){
+            System.out.println("");
+            System.out.println("=== Datos " + situaciones[s] + " ===");
+            System.out.printf("%-10s %-18s %-18s%n", "Cantidad", "Seleccion(ms)", "QuickSort(ms)");
+        
+            for(int i=0; i<cantidades.length; i++){
+                System.out.printf("%-10d %-18.3f %-18.3f%n", cantidades[i], msSeleccion[s][i], msQuickSort[s][i]); 
+            }
         }
         System.out.println("");
     }
