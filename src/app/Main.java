@@ -22,10 +22,11 @@ public class Main {
             System.out.println("4. Ordenar");
             System.out.println("5. Medir y Comparar Tiempos de Algoritmos");
             System.out.println("6. Crear mapa personalizado");
-            System.out.println("7. Consultar un sector del mapa");
-            System.out.println("8. Modificar una celda del mapa");
+            System.out.println("7. Crear mapa aleatorio");
+            System.out.println("8. Consultar un sector del mapa");
+            System.out.println("9. Modificar una celda del mapa");
             System.out.println("0. Salir");
-            opcion = leerEntero(teclado, "Opción: ", 0, 8);
+            opcion = leerEntero(teclado, "Opción: ", 0, 9);
             switch (opcion) {
                 case 1:
                     System.out.println("");
@@ -53,9 +54,13 @@ public class Main {
                     ciudad = menuCrearCiudad(teclado);
                     break;
                 case 7:
-                    consultarCelda(ciudad, teclado);
+                    //crea un mapa aleatorio
+                    ciudad = menuCrearCiudadAleatoria(teclado, exploradores);
                     break;
                 case 8:
+                    consultarCelda(ciudad, teclado);
+                    break;
+                case 9:
                     modificarCelda(ciudad, teclado);
                     break;
                 case 0:
@@ -101,7 +106,7 @@ public class Main {
         System.out.println("Exploradores:");
         for (int i = 0; i < exploradores.length; i++) {
             Explorador e = exploradores[i];
-            System.out.println(e.getId() + ". " + e.getNombre() + " (" + e.getPuntaje() + " puntos)");
+            System.out.println(e.getId() + ". " + e.getNombre() + " (" + e.getPuntaje() + " puntos) - fila " + e.getFila() + ", columna " + e.getColumna());
         }
         int numero = leerEntero(teclado, "Seleccion un explorador (1-" + exploradores.length + "): ", 1, exploradores.length);
         Explorador explorador = exploradores[numero - 1];
@@ -177,6 +182,18 @@ public class Main {
                 contadorVisitadas);
 
         long tiempo = System.nanoTime() - inicio;
+        for (int f = 0; f < ciudad.getFilas(); f++) {
+            for (int c = 0; c < ciudad.getColumnas(); c++) {
+                if (visitadas[f][c]) {
+                    System.out.print("🟩");
+                } else if (ciudad.esTransitable(f, c)) {
+                    System.out.print("⬜");
+                } else {
+                    System.out.print("⬛");
+                }
+            }
+            System.out.println();
+        }
 
         // calcula el puntaje de esta expedición.
         int puntajeExpedicion = explorador.getPuntaje() - puntajeAnterior;
@@ -334,7 +351,77 @@ public class Main {
         return nuevaCiudad;
     }
 
-    // case 7
+    //case 7 parte 1
+    // Pide las  dimensiones y devuelve una ciudad aleatoria
+    public static Ciudad menuCrearCiudadAleatoria(Scanner teclado, Explorador[] exploradores){
+
+        System.out.println("");
+        int filas = leerEntero(teclado, "Cantidad de filas (3-50): ", 2, 50);
+        int columnas = leerEntero(teclado, "Cantidad de columnas(3-50): ", 2, 50);
+
+        Random random = new Random();
+        Ciudad nueva = crearCiudadAleatoria(filas, columnas, exploradores.length, random);
+        ubicarExploradores(nueva, exploradores);
+
+        System.out.println("Ciudad aleatoria creada correctamente.");
+        System.out.println("");
+        return nueva;
+    }
+
+    //case 7 parte 2
+    //Sortea el contenido de cada celda
+    public static Ciudad crearCiudadAleatoria(int filas, int columnas, int cantidadInicios, Random random){
+        Ciudad ciudad = new Ciudad(filas, columnas);
+        for(int f=0; f<filas; f++){
+            for(int c=0; c<columnas; c++){
+                int sorteo=random.nextInt(100);
+                Sector sector;
+
+                if(sorteo < 20){
+                    sector = null;
+                }else if(sorteo <28){
+                    sector = new Sector(Sector.TESORO, 10);
+                }else if(sorteo < 35){
+                    sector = new Sector(Sector.TRAMPA, 4);
+                }else{
+                    sector = new Sector(Sector.LIBRE, 0);
+                }
+
+                ciudad.modificar(f, c, sector);
+            }
+        }
+
+        int colocados = 0;
+        while(colocados < cantidadInicios){
+            int f = random.nextInt(filas);
+            int c = random.nextInt(columnas);
+            Sector actual = ciudad.getSector(f, c);
+            if(actual == null || actual.getTipo() != Sector.INICIO){
+                ciudad.modificar(f, c, new Sector(Sector.INICIO, 0));
+                colocados++;
+            }
+        }
+
+        return ciudad;
+    }
+
+    //case 7 parte 3
+    //coloca cada explorador en una celda transitable al azar
+    private static void ubicarExploradores(Ciudad ciudad, Explorador[] exploradores){
+        int siguiente = 0;
+        for(int f=0; f<ciudad.getFilas(); f++){
+            for(int c=0; c<ciudad.getColumnas(); c++){
+                Sector sector = ciudad.getSector(f, c);
+                if(sector != null && sector.getTipo() == Sector.INICIO && siguiente < exploradores.length){
+                    exploradores[siguiente].cambiarPosicion(f, c);
+                    siguiente++;
+                }
+            }
+        }
+    }
+
+
+    // case 8
     public static void consultarCelda(Ciudad ciudad, Scanner teclado) {
 
         String filString = "Ingrese una fila (0 al " + String.valueOf(ciudad.getFilas() - 1) + "): ";
@@ -370,7 +457,7 @@ public class Main {
         System.out.println("");
     }
 
-    // case 8
+    // case 9
     public static void modificarCelda(Ciudad ciudad, Scanner teclado) {
 
         String filString = "Ingrese una fila (0 al " + String.valueOf(ciudad.getFilas() - 1) + "): ";
