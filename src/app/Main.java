@@ -365,69 +365,18 @@ public class Main {
     // Pide las dimensiones y devuelve una ciudad aleatoria
     public static Ciudad menuCrearCiudadAleatoria(Scanner teclado, Explorador[] exploradores) {
 
-        System.out.println("");
-        int filas = leerEntero(teclado, "Cantidad de filas (3-50): ", 2, 50);
-        int columnas = leerEntero(teclado, "Cantidad de columnas(3-50): ", 2, 50);
-
         Random random = new Random();
-        Ciudad nueva = crearCiudadAleatoria(filas, columnas, exploradores.length, random);
-        ubicarExploradores(nueva, exploradores);
 
-        System.out.println("Ciudad aleatoria creada correctamente.");
+        int filas = random.nextInt(48) + 3;
+        int columnas = random.nextInt(48) + 3;
+
+        Ciudad nueva = Ciudad.crearCiudadAleatoria(filas, columnas, exploradores.length, random);
+        Ciudad.ubicarExploradores(nueva, exploradores);
+
+        System.out.println("");
+        System.out.println("Ciudad aleatoria de " + filas + " x " + columnas + " creada correctamente.");
         System.out.println("");
         return nueva;
-    }
-
-    // case 7 parte 2
-    // Sortea el contenido de cada celda
-    public static Ciudad crearCiudadAleatoria(int filas, int columnas, int cantidadInicios, Random random) {
-        Ciudad ciudad = new Ciudad(filas, columnas);
-        for (int f = 0; f < filas; f++) {
-            for (int c = 0; c < columnas; c++) {
-                int sorteo = random.nextInt(100);
-                Sector sector;
-
-                if (sorteo < 20) {
-                    sector = null;
-                } else if (sorteo < 28) {
-                    sector = new Sector(Sector.TESORO, 10);
-                } else if (sorteo < 35) {
-                    sector = new Sector(Sector.TRAMPA, 4);
-                } else {
-                    sector = new Sector(Sector.LIBRE, 0);
-                }
-
-                ciudad.modificar(f, c, sector);
-            }
-        }
-
-        int colocados = 0;
-        while (colocados < cantidadInicios) {
-            int f = random.nextInt(filas);
-            int c = random.nextInt(columnas);
-            Sector actual = ciudad.getSector(f, c);
-            if (actual == null || actual.getTipo() != Sector.INICIO) {
-                ciudad.modificar(f, c, new Sector(Sector.INICIO, 0));
-                colocados++;
-            }
-        }
-
-        return ciudad;
-    }
-
-    // case 7 parte 3
-    // coloca cada explorador en una celda transitable al azar
-    private static void ubicarExploradores(Ciudad ciudad, Explorador[] exploradores) {
-        int siguiente = 0;
-        for (int f = 0; f < ciudad.getFilas(); f++) {
-            for (int c = 0; c < ciudad.getColumnas(); c++) {
-                Sector sector = ciudad.getSector(f, c);
-                if (sector != null && sector.getTipo() == Sector.INICIO && siguiente < exploradores.length) {
-                    exploradores[siguiente].cambiarPosicion(f, c);
-                    siguiente++;
-                }
-            }
-        }
     }
 
     // case 8
