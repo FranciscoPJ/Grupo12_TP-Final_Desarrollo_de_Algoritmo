@@ -258,54 +258,35 @@ public class Ciudad {
     }
 
     public static Ciudad crearCiudadPersonalizada(int filas, int columnas) {
-        Random random = new Random();
+
         Ciudad ciudad = new Ciudad(filas, columnas);
+        Random random = new Random();
 
-        int muroFil1 = filas / 3;
-        int muroFil2 = (filas * 2) / 3;
-
-        int muroCol1 = columnas / 5;
-        int muroCol2 = (columnas * 2) / 5;
-        int muroCol3 = (columnas * 3) / 5;
-        int muroCol4 = (columnas * 4) / 5;
-
-        int pasaje1 = filas / 6;
-        int pasaje2 = filas / 2;
-        int pasaje3 = (filas * 5) / 6;
-
+        // Genera aleatoriamente el contenido de cada celda.
         for (int fil = 0; fil < filas; fil++) {
             for (int col = 0; col < columnas; col++) {
 
-                boolean esPasaje = (fil == pasaje1 || fil == pasaje2 || fil == pasaje3);
-
-                boolean muroHorizontal = (fil == muroFil1 || fil == muroFil2);
-
-                boolean muroVertical = (col == muroCol1 || col == muroCol2
-                        || col == muroCol3 || col == muroCol4) && !esPasaje;
-
+                int sorteo = random.nextInt(100);
                 Sector sector;
 
-                if (muroHorizontal || muroVertical) {
-                    sector = null;
-                } else {
-                    int sorteo = random.nextInt(100);
+                if (sorteo < 65) {
+                    sector = new Sector(Sector.LIBRE, 0);
 
-                    if (sorteo < 65) {
-                        sector = new Sector(Sector.LIBRE, 0);
-                    } else if (sorteo < 80) {
-                        sector = new Sector(Sector.TESORO, 10);
-                    } else if (sorteo < 90) {
-                        sector = new Sector(Sector.TRAMPA, 4);
-                    } else {
-                        sector = null;
-                    }
+                } else if (sorteo < 80) {
+                    sector = new Sector(Sector.TESORO, 10);
+
+                } else if (sorteo < 90) {
+                    sector = new Sector(Sector.TRAMPA, 4);
+
+                } else {
+                    sector = null;
                 }
 
                 ciudad.modificar(fil, col, sector);
             }
         }
 
-        // puntos de inicios
+        // Coloca aleatoriamente los puntos de inicio.
         int iniciosColocados = 0;
         int cantidadInicios = 3;
 
