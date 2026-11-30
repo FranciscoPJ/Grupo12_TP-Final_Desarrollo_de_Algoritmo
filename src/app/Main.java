@@ -51,7 +51,7 @@ public class Main {
                     break;
                 case 6:
                     // solicita las dimensiones de la matriz
-                    ciudad = menuCrearCiudad(teclado);
+                    ciudad = menuCrearCiudad(teclado, exploradores);
                     break;
                 case 7:
                     // crea un mapa aleatorio
@@ -345,7 +345,7 @@ public class Main {
 
     // case 6 parte 2
     // crea la matriz y carga sus sectores.
-    public static Ciudad menuCrearCiudad(Scanner teclado) {
+    public static Ciudad menuCrearCiudad(Scanner teclado, Explorador[] exploradores) {
 
         System.out.println("");
         System.out.print("Ingrese una cantidad de filas: ");
@@ -354,7 +354,17 @@ public class Main {
         System.out.print("Ingrese una cantidad de columnas: ");
         int columnas = leerEnteroPositivo(teclado);
 
-        Ciudad nuevaCiudad = Ciudad.crearCiudadPersonalizada(filas, columnas);
+        System.out.print("Ingrese el porcentaje de tesoros: ");
+        int tesoros = leerEntero(teclado, "Porcentaje de tesoros (0-100): ", 0, 100);
+
+        System.out.println("Ingrese el porcentaje de trampas: ");
+        int trampas = leerEntero(teclado, "Porcentaje de trampas (0-" + (100 - tesoros) + "): ", 0, 100-tesoros);
+
+        System.out.println("Ingrese el porcentaje de muros: ");
+        int muros = leerEntero(teclado, "Porcentaje de muros (0-" + (100 - tesoros - trampas) + "): ", 0, 100-tesoros-trampas);
+
+        Ciudad nuevaCiudad = Ciudad.crearCiudadPersonalizada(filas, columnas, tesoros, trampas, muros, exploradores.length);
+        Ciudad.ubicarExploradores(nuevaCiudad, exploradores);
 
         System.out.println("Ciudad creada correctamente.");
         System.out.println("");

@@ -257,7 +257,7 @@ public class Ciudad {
 
     }
 
-    public static Ciudad crearCiudadPersonalizada(int filas, int columnas) {
+    public static Ciudad crearCiudadPersonalizada(int filas, int columnas, int tesoros, int trampas, int muros, int cantInicios) {
 
         Ciudad ciudad = new Ciudad(filas, columnas);
         Random random = new Random();
@@ -269,17 +269,17 @@ public class Ciudad {
                 int sorteo = random.nextInt(100);
                 Sector sector;
 
-                if (sorteo < 65) {
-                    sector = new Sector(Sector.LIBRE, 0);
-
-                } else if (sorteo < 80) {
+                if (sorteo < tesoros) {
                     sector = new Sector(Sector.TESORO, 10);
 
-                } else if (sorteo < 90) {
+                } else if (sorteo < tesoros + trampas) {
                     sector = new Sector(Sector.TRAMPA, 4);
 
-                } else {
+                } else if (sorteo < tesoros + trampas + muros) {
                     sector = null;
+
+                } else {
+                    sector = new Sector(Sector.LIBRE, 0);
                 }
 
                 ciudad.modificar(fil, col, sector);
@@ -288,7 +288,7 @@ public class Ciudad {
 
         // Coloca aleatoriamente los puntos de inicio.
         int iniciosColocados = 0;
-        int cantidadInicios = 3;
+        int cantidadInicios = cantInicios;
 
         if (ciudad.contarTransitables() < cantidadInicios) {
             cantidadInicios = ciudad.contarTransitables();
