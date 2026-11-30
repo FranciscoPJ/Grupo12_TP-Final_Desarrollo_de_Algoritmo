@@ -54,7 +54,7 @@ public class Main {
                     ciudad = menuCrearCiudad(teclado);
                     break;
                 case 7:
-                    //crea un mapa aleatorio
+                    // crea un mapa aleatorio
                     ciudad = menuCrearCiudadAleatoria(teclado, exploradores);
                     break;
                 case 8:
@@ -106,9 +106,11 @@ public class Main {
         System.out.println("Exploradores:");
         for (int i = 0; i < exploradores.length; i++) {
             Explorador e = exploradores[i];
-            System.out.println(e.getId() + ". " + e.getNombre() + " (" + e.getPuntaje() + " puntos) - fila " + e.getFila() + ", columna " + e.getColumna());
+            System.out.println(e.getId() + ". " + e.getNombre() + " (" + e.getPuntaje() + " puntos) - fila "
+                    + e.getFila() + ", columna " + e.getColumna());
         }
-        int numero = leerEntero(teclado, "Seleccion un explorador (1-" + exploradores.length + "): ", 1, exploradores.length);
+        int numero = leerEntero(teclado, "Seleccion un explorador (1-" + exploradores.length + "): ", 1,
+                exploradores.length);
         Explorador explorador = exploradores[numero - 1];
 
         Expedicion exp = explorar(ciudad, explorador, expediciones.size() + 1);
@@ -170,6 +172,9 @@ public class Main {
     // case 3 parte 1
     public static Expedicion explorar(Ciudad ciudad, Explorador explorador, int idExpedicion) {
 
+        if (ciudad == null || explorador == null)
+            throw new UnsupportedOperationException("TODO explorar");
+
         boolean[][] visitadas = new boolean[ciudad.getFilas()][ciudad.getColumnas()];
         int[] contadorVisitadas = new int[1];
 
@@ -201,14 +206,20 @@ public class Main {
         // guarda el puntaje individual.
         return new Expedicion(idExpedicion, explorador.getId(), tesoros,
                 contadorVisitadas[0], puntajeExpedicion, tiempo);
-        // throw new UnsupportedOperationException("TODO explorar");
     }
 
     // case 3 parte 2
     /** El auxiliar debe incluir casos base y cuatro llamadas recursivas. */
     private static int explorarDesde(Ciudad ciudad, Explorador explorador, boolean[][] visitadas, int fila, int columna,
             int[] contadorVisitadas) {
+        
+        if (ciudad == null || explorador == null
+                || visitadas == null || contadorVisitadas == null) {
+            throw new UnsupportedOperationException("TODO explorarDesde");
+        }
+        
         int tesorosAlcanzables = 0;
+        
         if (ciudad.esTransitable(fila, columna) && !visitadas[fila][columna]) {
             visitadas[fila][columna] = true;
             contadorVisitadas[0]++;
@@ -226,7 +237,6 @@ public class Main {
             tesorosAlcanzables += explorarDesde(ciudad, explorador, visitadas, fila, columna + 1, contadorVisitadas);
         }
         return tesorosAlcanzables;
-        // throw new UnsupportedOperationException("TODO explorarDesde");
     }
 
     // case 5 parte 3
@@ -296,14 +306,14 @@ public class Main {
             msQuickSort[1][i] = medirPromedioMs(inversa, Ordenamientos.PUNTAJE, false);
         }
 
-        //Muestra una tabla por situacion
-        for(int s=0; s<situaciones.length; s++){
+        // Muestra una tabla por situacion
+        for (int s = 0; s < situaciones.length; s++) {
             System.out.println("");
             System.out.println("=== Datos " + situaciones[s] + " ===");
             System.out.printf("%-10s %-18s %-18s%n", "Cantidad", "Seleccion(ms)", "QuickSort(ms)");
-        
-            for(int i=0; i<cantidades.length; i++){
-                System.out.printf("%-10d %-18.3f %-18.3f%n", cantidades[i], msSeleccion[s][i], msQuickSort[s][i]); 
+
+            for (int i = 0; i < cantidades.length; i++) {
+                System.out.printf("%-10d %-18.3f %-18.3f%n", cantidades[i], msSeleccion[s][i], msQuickSort[s][i]);
             }
         }
         System.out.println("");
@@ -351,9 +361,9 @@ public class Main {
         return nuevaCiudad;
     }
 
-    //case 7 parte 1
-    // Pide las  dimensiones y devuelve una ciudad aleatoria
-    public static Ciudad menuCrearCiudadAleatoria(Scanner teclado, Explorador[] exploradores){
+    // case 7 parte 1
+    // Pide las dimensiones y devuelve una ciudad aleatoria
+    public static Ciudad menuCrearCiudadAleatoria(Scanner teclado, Explorador[] exploradores) {
 
         System.out.println("");
         int filas = leerEntero(teclado, "Cantidad de filas (3-50): ", 2, 50);
@@ -368,22 +378,22 @@ public class Main {
         return nueva;
     }
 
-    //case 7 parte 2
-    //Sortea el contenido de cada celda
-    public static Ciudad crearCiudadAleatoria(int filas, int columnas, int cantidadInicios, Random random){
+    // case 7 parte 2
+    // Sortea el contenido de cada celda
+    public static Ciudad crearCiudadAleatoria(int filas, int columnas, int cantidadInicios, Random random) {
         Ciudad ciudad = new Ciudad(filas, columnas);
-        for(int f=0; f<filas; f++){
-            for(int c=0; c<columnas; c++){
-                int sorteo=random.nextInt(100);
+        for (int f = 0; f < filas; f++) {
+            for (int c = 0; c < columnas; c++) {
+                int sorteo = random.nextInt(100);
                 Sector sector;
 
-                if(sorteo < 20){
+                if (sorteo < 20) {
                     sector = null;
-                }else if(sorteo <28){
+                } else if (sorteo < 28) {
                     sector = new Sector(Sector.TESORO, 10);
-                }else if(sorteo < 35){
+                } else if (sorteo < 35) {
                     sector = new Sector(Sector.TRAMPA, 4);
-                }else{
+                } else {
                     sector = new Sector(Sector.LIBRE, 0);
                 }
 
@@ -392,11 +402,11 @@ public class Main {
         }
 
         int colocados = 0;
-        while(colocados < cantidadInicios){
+        while (colocados < cantidadInicios) {
             int f = random.nextInt(filas);
             int c = random.nextInt(columnas);
             Sector actual = ciudad.getSector(f, c);
-            if(actual == null || actual.getTipo() != Sector.INICIO){
+            if (actual == null || actual.getTipo() != Sector.INICIO) {
                 ciudad.modificar(f, c, new Sector(Sector.INICIO, 0));
                 colocados++;
             }
@@ -405,21 +415,20 @@ public class Main {
         return ciudad;
     }
 
-    //case 7 parte 3
-    //coloca cada explorador en una celda transitable al azar
-    private static void ubicarExploradores(Ciudad ciudad, Explorador[] exploradores){
+    // case 7 parte 3
+    // coloca cada explorador en una celda transitable al azar
+    private static void ubicarExploradores(Ciudad ciudad, Explorador[] exploradores) {
         int siguiente = 0;
-        for(int f=0; f<ciudad.getFilas(); f++){
-            for(int c=0; c<ciudad.getColumnas(); c++){
+        for (int f = 0; f < ciudad.getFilas(); f++) {
+            for (int c = 0; c < ciudad.getColumnas(); c++) {
                 Sector sector = ciudad.getSector(f, c);
-                if(sector != null && sector.getTipo() == Sector.INICIO && siguiente < exploradores.length){
+                if (sector != null && sector.getTipo() == Sector.INICIO && siguiente < exploradores.length) {
                     exploradores[siguiente].cambiarPosicion(f, c);
                     siguiente++;
                 }
             }
         }
     }
-
 
     // case 8
     public static void consultarCelda(Ciudad ciudad, Scanner teclado) {

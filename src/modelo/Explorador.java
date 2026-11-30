@@ -65,16 +65,11 @@ public class Explorador {
         setcambiarPosicion(fila, columna);
     }
 
-    // le agregue setter por buenas practicas de programacion
     public void registrarTesoro(int recompensa) {
         // TO DO: incrementar contador y puntaje.
-
-        /*
-         * Fijate en las dos primeras operaciones con tesorosRec. El getter lee el total
-         * y la suma actualiza tu variable local. Recién al ejecutar
-         * setTesorosRecolectados(tesorosRec) se guarda ese nuevo total en el
-         * explorador.
-         */
+        if (recompensa <= 0) {
+            throw new UnsupportedOperationException("TODO registrarTesoro");
+        }
 
         int tesorosRec = getTesorosRecolectados();
         tesorosRec = tesorosRec + 1;
@@ -84,18 +79,14 @@ public class Explorador {
         puntajeActual = puntajeActual + recompensa;
         setPuntaje(puntajeActual);
 
-        // consulta 8 si es posible
-        // comente lo de abajo
-        // throw new UnsupportedOperationException("TO DO registrarTesoro");
     }
 
-    /*
-     * Por ejemplo, si el explorador tenía 0 trampas y 10 puntos, después de
-     * registrarTrampa(4) queda con 1 trampa y 6 puntos.
-     */
     public void registrarTrampa(int penalizacion) {
         // TO DO: incrementar contador y descontar puntaje.
-        // throw new UnsupportedOperationException("TO DO registrarTrampa");
+        if (penalizacion <= 0) {
+            throw new UnsupportedOperationException("TODO registrarTrampa");
+        }
+
         int trampas = getTrampasEncontradas();
         trampas = trampas + 1;
         setTrampasEncontradas(trampas);
@@ -107,11 +98,16 @@ public class Explorador {
 
     public void reiniciarResultados() {
         // TO DO: poner contadores y puntaje en cero.
-        // throw new UnsupportedOperationException("TO DO reiniciarResultados");
 
-        // con los setters setero todo a cero
         setTesorosRecolectados(0);
         setTrampasEncontradas(0);
         setPuntaje(0);
+
+        if (getTesorosRecolectados() != 0
+                || getTrampasEncontradas() != 0
+                || getPuntaje() != 0) {
+
+            throw new UnsupportedOperationException("TODO reiniciarResultados");
+        }
     }
 }

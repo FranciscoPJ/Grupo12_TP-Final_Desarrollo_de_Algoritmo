@@ -13,8 +13,14 @@ public final class Ordenamientos {
      * Empates: id ascendente para obtener orden determinista.
      */
     public static int comparar(Expedicion a, Expedicion b, int criterio) {
+
+        if (a == null || b == null) {
+            throw new UnsupportedOperationException("TODO comparar");
+        }
+
         int resultado;
-        switch (criterio){
+
+        switch (criterio) {
             case PUNTAJE:
                 resultado = Integer.compare(b.getPuntaje(), a.getPuntaje());
                 break;
@@ -28,18 +34,21 @@ public final class Ordenamientos {
                 resultado = Integer.compare(a.getCeldasVisitadas(), b.getCeldasVisitadas());
                 break;
             default:
-                throw new IllegalArgumentException("Criterio desconocido: "+criterio);
+                throw new IllegalArgumentException("Criterio desconocido: " + criterio);
         }
         if (resultado == 0) {
             resultado = Integer.compare(a.getId(), b.getId());
         }
         return resultado;
-        //throw new UnsupportedOperationException("TODO comparar");
     }
 
     /** Ordenar in-place; elegir un algoritmo de fuerza bruta. */
     public static void ordenarFuerzaBruta(Expedicion[] datos, int criterio) {
-        // throw new UnsupportedOperationException("TO DO ordenarFuerzaBruta");
+
+        if (datos == null) {
+            throw new UnsupportedOperationException("TODO ordenarFuerzaBruta");
+        }
+
         for (int pos = 0; pos < datos.length - 1; pos++) {
             int posElegida = pos;
 
@@ -58,26 +67,28 @@ public final class Ordenamientos {
     }
 
     /** Ordenar in-place; elegir Heap Sort, Quick Sort o Merge Sort. */
-    //quicksort
+    // quicksort
     public static void ordenarDivideVenceras(Expedicion[] datos, int criterio) {
-        // throw new UnsupportedOperationException("TODO ordenarDivideVenceras");
+        if (datos == null) {
+            throw new UnsupportedOperationException("TODO ordenarDivideVenceras");
+        }
         quickSort(datos, 0, datos.length - 1, criterio);
     }
 
-    private static void quickSort(Expedicion[] datos, int inicio, int fin, int criterio){
-        if(inicio < fin){
+    private static void quickSort(Expedicion[] datos, int inicio, int fin, int criterio) {
+        if (inicio < fin) {
             int pivote = particionar(datos, inicio, fin, criterio);
-            quickSort(datos, inicio, pivote-1, criterio);
-            quickSort(datos, pivote+1, fin, criterio);
+            quickSort(datos, inicio, pivote - 1, criterio);
+            quickSort(datos, pivote + 1, fin, criterio);
         }
     }
 
-    private static int particionar(Expedicion[] datos, int inicio, int fin, int criterio){
-        intercambiar(datos, (inicio + fin)/2, fin);
+    private static int particionar(Expedicion[] datos, int inicio, int fin, int criterio) {
+        intercambiar(datos, (inicio + fin) / 2, fin);
         Expedicion pivote = datos[fin];
         int i = inicio;
-        for(int j = inicio; j<fin; j++){
-            if(comparar(datos[j], pivote, criterio) < 0){
+        for (int j = inicio; j < fin; j++) {
+            if (comparar(datos[j], pivote, criterio) < 0) {
                 intercambiar(datos, i, j);
                 i++;
             }
@@ -86,7 +97,7 @@ public final class Ordenamientos {
         return i;
     }
 
-    private static void intercambiar(Expedicion[] datos, int i, int j){
+    private static void intercambiar(Expedicion[] datos, int i, int j) {
         Expedicion aux = datos[i];
         datos[i] = datos[j];
         datos[j] = aux;

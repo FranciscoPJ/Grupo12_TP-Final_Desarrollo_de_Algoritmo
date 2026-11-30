@@ -1,5 +1,7 @@
 package modelo;
 
+import java.util.Random;
+
 public class Ciudad {
     private Sector[][] sectores;
     private String ultimoInforme;
@@ -256,41 +258,73 @@ public class Ciudad {
     }
 
     public static Ciudad crearCiudadPersonalizada(int filas, int columnas) {
-
+        Random random = new Random();
         Ciudad ciudad = new Ciudad(filas, columnas);
+
+        int muroFil1 = filas / 3;
+        int muroFil2 = (filas * 2) / 3;
+
+        int muroCol1 = columnas / 5;
+        int muroCol2 = (columnas * 2) / 5;
+        int muroCol3 = (columnas * 3) / 5;
+        int muroCol4 = (columnas * 4) / 5;
+
+        int pasaje1 = filas / 6;
+        int pasaje2 = filas / 2;
+        int pasaje3 = (filas * 5) / 6;
 
         for (int fil = 0; fil < filas; fil++) {
             for (int col = 0; col < columnas; col++) {
 
-                boolean muroHorizontal = (fil == 10 || fil == 20);
+                boolean esPasaje = (fil == pasaje1 || fil == pasaje2 || fil == pasaje3);
 
-                boolean muroVertical = (col == 9 || col == 19 || col == 29 || col == 39)
-                        && fil % 10 != 5;
+                boolean muroHorizontal = (fil == muroFil1 || fil == muroFil2);
 
-                boolean obstaculo = (fil * 7 + col * 11) % 23 == 0
-                        && fil % 10 != 5
-                        && col != 2 && col != 12 && col != 22
-                        && col != 32 && col != 42;
+                boolean muroVertical = (col == muroCol1 || col == muroCol2
+                        || col == muroCol3 || col == muroCol4) && !esPasaje;
 
                 Sector sector;
 
-                if (muroHorizontal || muroVertical || obstaculo) {
+                if (muroHorizontal || muroVertical) {
                     sector = null;
-
-                } else if (col == 2 && (fil == 5 || fil == 15 || fil == 25)) {
-                    sector = new Sector(Sector.INICIO, 0);
-
-                } else if ((fil * 17 + col * 13) % 37 == 0) {
-                    sector = new Sector(Sector.TESORO, 10);
-
-                } else if ((fil * 19 + col * 7) % 29 == 0) {
-                    sector = new Sector(Sector.TRAMPA, 4);
-
                 } else {
-                    sector = new Sector(Sector.LIBRE, 0);
+                    int sorteo = random.nextInt(100);
+
+                    if (sorteo < 65) {
+                        sector = new Sector(Sector.LIBRE, 0);
+                    } else if (sorteo < 80) {
+                        sector = new Sector(Sector.TESORO, 10);
+                    } else if (sorteo < 90) {
+                        sector = new Sector(Sector.TRAMPA, 4);
+                    } else {
+                        sector = null;
+                    }
                 }
 
                 ciudad.modificar(fil, col, sector);
+            }
+        }
+
+        // puntos de inicios
+        int iniciosColocados = 0;
+        int cantidadInicios = 3;
+
+        if (ciudad.contarTransitables() < cantidadInicios) {
+            cantidadInicios = ciudad.contarTransitables();
+        }
+
+        while (iniciosColocados < cantidadInicios) {
+
+            int fil = random.nextInt(filas);
+            int col = random.nextInt(columnas);
+
+            Sector actual = ciudad.getSector(fil, col);
+
+            if (actual != null && actual.getTipo() != Sector.INICIO) {
+
+                ciudad.modificar(fil, col, new Sector(Sector.INICIO, 0));
+
+                iniciosColocados++;
             }
         }
 
