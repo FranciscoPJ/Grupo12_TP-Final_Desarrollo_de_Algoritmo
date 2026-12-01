@@ -29,21 +29,12 @@ public class Sector {
         this.valor = valor;
     }
 
-    // es public. no private segun discord
     public String getEmoji() {
         // Devuelve un simbolo para cada sector. Ver donde lo pueden utilizar
 
         String simbolo = (getTipo() == 0) ? "🚩"
                 : (getTipo() == 1) ? "⬜" : (getTipo() == 2) ? "💎" : "💣";
         return simbolo;
-    }
-
-    /*
-     * Esto hace que una Ciudad pueda pedirle a cada sector su símbolo y aprovechar
-     * el getEmoji() private del esqueleto.
-     */
-    public String getSimbolo() {
-        return getEmoji();
     }
 
     // consultar 1

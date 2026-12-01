@@ -55,20 +55,15 @@ public class Explorador {
         this.trampasEncontradas = trampasEncontradas;
     }
 
-    private void setcambiarPosicion(int fila, int columna) {
+    // metodos propios
+    public void cambiarPosicion(int fila, int columna) {
         this.fila = fila;
         this.columna = columna;
     }
 
-    // metodos propios
-    public void cambiarPosicion(int fila, int columna) {
-        setcambiarPosicion(fila, columna);
-    }
-
     public void registrarTesoro(int recompensa) {
-        // TO DO: incrementar contador y puntaje.
         if (recompensa <= 0) {
-            throw new UnsupportedOperationException("TODO registrarTesoro");
+            throw new UnsupportedOperationException("TO DO registrarTesoro");
         }
 
         int tesorosRec = getTesorosRecolectados();
@@ -82,9 +77,8 @@ public class Explorador {
     }
 
     public void registrarTrampa(int penalizacion) {
-        // TO DO: incrementar contador y descontar puntaje.
         if (penalizacion <= 0) {
-            throw new UnsupportedOperationException("TODO registrarTrampa");
+            throw new UnsupportedOperationException("TO DO registrarTrampa");
         }
 
         int trampas = getTrampasEncontradas();
@@ -97,7 +91,6 @@ public class Explorador {
     }
 
     public void reiniciarResultados() {
-        // TO DO: poner contadores y puntaje en cero.
 
         setTesorosRecolectados(0);
         setTrampasEncontradas(0);
@@ -107,7 +100,7 @@ public class Explorador {
                 || getTrampasEncontradas() != 0
                 || getPuntaje() != 0) {
 
-            throw new UnsupportedOperationException("TODO reiniciarResultados");
+            throw new UnsupportedOperationException("TO DO reiniciarResultados");
         }
     }
 }

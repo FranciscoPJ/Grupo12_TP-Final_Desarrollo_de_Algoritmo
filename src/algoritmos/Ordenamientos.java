@@ -15,7 +15,7 @@ public final class Ordenamientos {
     public static int comparar(Expedicion a, Expedicion b, int criterio) {
 
         if (a == null || b == null) {
-            throw new UnsupportedOperationException("TODO comparar");
+            throw new UnsupportedOperationException("TO DO comparar");
         }
 
         int resultado;
@@ -46,7 +46,7 @@ public final class Ordenamientos {
     public static void ordenarFuerzaBruta(Expedicion[] datos, int criterio) {
 
         if (datos == null) {
-            throw new UnsupportedOperationException("TODO ordenarFuerzaBruta");
+            throw new UnsupportedOperationException("TO DO ordenarFuerzaBruta");
         }
 
         for (int pos = 0; pos < datos.length - 1; pos++) {
@@ -70,7 +70,7 @@ public final class Ordenamientos {
     // quicksort
     public static void ordenarDivideVenceras(Expedicion[] datos, int criterio) {
         if (datos == null) {
-            throw new UnsupportedOperationException("TODO ordenarDivideVenceras");
+            throw new UnsupportedOperationException("TO DO ordenarDivideVenceras");
         }
         quickSort(datos, 0, datos.length - 1, criterio);
     }

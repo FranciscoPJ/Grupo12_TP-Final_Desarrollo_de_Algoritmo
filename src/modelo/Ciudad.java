@@ -190,7 +190,13 @@ public class Ciudad {
         Ciudad copia = new Ciudad(getFilas(), getColumnas());
         for (int i = 0; i < getFilas(); i++) {
             for (int j = 0; j < getColumnas(); j++) {
-                copia.modificar(i, j, this.sectores[i][j]);
+                Sector s = this.sectores[i][j];
+                if(s == null){
+                    copia.modificar(i, j, null);
+                }else{
+                    copia.modificar(i, j, new Sector(s.getTipo(), s.getValor()));
+                }
+                
             }
         }
         return copia;

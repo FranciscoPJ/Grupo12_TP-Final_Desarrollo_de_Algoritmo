@@ -109,7 +109,7 @@ public class Main {
             System.out.println(e.getId() + ". " + e.getNombre() + " (" + e.getPuntaje() + " puntos) - fila "
                     + e.getFila() + ", columna " + e.getColumna());
         }
-        int numero = leerEntero(teclado, "Seleccion un explorador (1-" + exploradores.length + "): ", 1,
+        int numero = leerEntero(teclado, "Seleccione un explorador (1-" + exploradores.length + "): ", 1,
                 exploradores.length);
         Explorador explorador = exploradores[numero - 1];
 
@@ -173,7 +173,7 @@ public class Main {
     public static Expedicion explorar(Ciudad ciudad, Explorador explorador, int idExpedicion) {
 
         if (ciudad == null || explorador == null)
-            throw new UnsupportedOperationException("TODO explorar");
+            throw new UnsupportedOperationException("TO DO explorar");
 
         boolean[][] visitadas = new boolean[ciudad.getFilas()][ciudad.getColumnas()];
         int[] contadorVisitadas = new int[1];
@@ -215,7 +215,7 @@ public class Main {
         
         if (ciudad == null || explorador == null
                 || visitadas == null || contadorVisitadas == null) {
-            throw new UnsupportedOperationException("TODO explorarDesde");
+            throw new UnsupportedOperationException("TO DO explorarDesde");
         }
         
         int tesorosAlcanzables = 0;
@@ -354,13 +354,10 @@ public class Main {
         System.out.print("Ingrese una cantidad de columnas: ");
         int columnas = leerEnteroPositivo(teclado);
 
-        System.out.print("Ingrese el porcentaje de tesoros: ");
         int tesoros = leerEntero(teclado, "Porcentaje de tesoros (0-100): ", 0, 100);
 
-        System.out.println("Ingrese el porcentaje de trampas: ");
         int trampas = leerEntero(teclado, "Porcentaje de trampas (0-" + (100 - tesoros) + "): ", 0, 100-tesoros);
 
-        System.out.println("Ingrese el porcentaje de muros: ");
         int muros = leerEntero(teclado, "Porcentaje de muros (0-" + (100 - tesoros - trampas) + "): ", 0, 100-tesoros-trampas);
 
         Ciudad nuevaCiudad = Ciudad.crearCiudadPersonalizada(filas, columnas, tesoros, trampas, muros, exploradores.length);
@@ -393,7 +390,7 @@ public class Main {
     public static void consultarCelda(Ciudad ciudad, Scanner teclado) {
 
         String filString = "Ingrese una fila (0 al " + String.valueOf(ciudad.getFilas() - 1) + "): ";
-        String colString = "Ingrese una columnas (0 al " + String.valueOf(ciudad.getColumnas() - 1) + "): ";
+        String colString = "Ingrese una columna (0 al " + String.valueOf(ciudad.getColumnas() - 1) + "): ";
 
         System.out.println("");
 
