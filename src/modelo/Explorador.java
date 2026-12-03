@@ -83,7 +83,7 @@ public class Explorador {
     // Incrementa en uno el contador de trampas y 
     // resta la penalización al puntaje acumulado
     public void registrarTrampa(int penalizacion) {
-        if (penalizacion <= 0) {
+        if (penalizacion < 0) {
             throw new UnsupportedOperationException("TO DO registrarTrampa");
         }
 

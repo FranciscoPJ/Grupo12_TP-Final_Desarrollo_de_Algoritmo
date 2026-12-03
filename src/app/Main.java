@@ -126,6 +126,7 @@ public class Main {
         System.out.println("");
         System.out.println("Explorador: " + explorador.getNombre());
         System.out.println("Tesoros encontrados: " + exp.getTesorosRecuperados());
+        System.out.println("Trampas encontradas: " + explorador.getTrampasEncontradas());
         System.out.println("Celdas visitadas: " + exp.getCeldasVisitadas());
         System.out.println("Puntaje: " + exp.getPuntaje());
         System.out.println("Tiempo (ns): " + exp.getTiempoNanos());
@@ -179,8 +180,11 @@ public class Main {
     // case 3 parte 1
     public static Expedicion explorar(Ciudad ciudad, Explorador explorador, int idExpedicion) {
 
-        if (ciudad == null || explorador == null)
+        int fila = explorador.getFila();
+        int columna = explorador.getColumna();
+        if (ciudad == null || explorador == null || !ciudad.posicionValida(fila, columna)) {
             throw new UnsupportedOperationException("TO DO explorar");
+        }
 
         // Prepara todos los datos para comenzar la exploracion.
         boolean[][] visitadas = new boolean[ciudad.getFilas()][ciudad.getColumnas()];
