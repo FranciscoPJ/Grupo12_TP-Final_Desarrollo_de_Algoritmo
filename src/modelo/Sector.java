@@ -37,12 +37,12 @@ public class Sector {
         return simbolo;
     }
 
-    // consultar 1
+    // true si es tesoro, false caso contrario
     public boolean esTesoro() {
         return this.tipo == TESORO;
     }
 
-    // consultar 2
+    // true si es trampa, false caso contrario
     public boolean esTrampa() {
         return this.tipo == TRAMPA;
     }

@@ -36,6 +36,7 @@ public class Ciudad {
         this.ultimoInforme = inf;
     }
 
+    // Comprueba las coordenadas esten dentro de los limites de la matriz
     public boolean posicionValida(int fila, int columna) {
         boolean valida = false;
         if ((fila >= 0 && fila < getFilas()) && (columna >= 0 && columna < getColumnas())) {
@@ -44,18 +45,23 @@ public class Ciudad {
         return valida;
     }
 
+    // Recibe las coordenadas y devuelve el Sector almacenado en esa posicion
     public Sector getSector(int fila, int columna) {
         if (!posicionValida(fila, columna))
             throw new IndexOutOfBoundsException();
         return sectores[fila][columna];
     }
 
+    // Permite modificar el contenido de una celda
     public void modificar(int fila, int columna, Sector sector) {
         if (!posicionValida(fila, columna))
             throw new IndexOutOfBoundsException();
         this.sectores[fila][columna] = sector;
     }
 
+    // Verifica dos condiciones:
+    // que la posicion exista
+    // que no sea un muro
     public boolean esTransitable(int fila, int columna) {
         boolean transitable = false;
         if (posicionValida(fila, columna) && this.sectores[fila][columna] != null) {
@@ -63,7 +69,8 @@ public class Ciudad {
         }
         return transitable;
     }
-
+    
+    // Devuelve la cantidad total de tesoros
     public int contarTesoros() {
         int total = 0;
         for (int i = 0; i < getFilas(); i++) {
@@ -76,6 +83,7 @@ public class Ciudad {
         return total;
     }
 
+    // Devuelve la cantidad total de trampas
     public int contarTrampas() {
         int total = 0;
         for (int i = 0; i < getFilas(); i++) {
@@ -88,6 +96,7 @@ public class Ciudad {
         return total;
     }
 
+    // Devuelve la cantidad total de caminos libres
     public int contarTransitables() {
         int total = 0;
         for (int i = 0; i < getFilas(); i++) {
@@ -99,7 +108,8 @@ public class Ciudad {
         }
         return total;
     }
-
+    
+    // Devuelve un arreglo con la cantidad de tesoros de cada columna.
     public int[] tesorosPorFila() {
         int[] tesFil = new int[getFilas()];
         for (int i = 0; i < getFilas(); i++) {
@@ -112,6 +122,7 @@ public class Ciudad {
         return tesFil;
     }
 
+    // Devuelve un arreglo con la cantidad de tesoros de cada columna.
     public int[] tesorosPorColumna() {
         int[] tesCol = new int[getColumnas()];
         for (int i = 0; i < getFilas(); i++) {
@@ -124,6 +135,7 @@ public class Ciudad {
         return tesCol;
     }
 
+    // Devuelve un arreglo con la cantidad de trampas de cada fila.
     public int[] trampasPorFila() {
         int[] tramFil = new int[getFilas()];
         for (int i = 0; i < getFilas(); i++) {
@@ -136,6 +148,7 @@ public class Ciudad {
         return tramFil;
     }
 
+    // Devuelve un arreglo con la cantidad de trampas de cada columna.
     public int[] trampasPorColumna() {
         int[] tramCol = new int[getColumnas()];
         for (int i = 0; i < getFilas(); i++) {
@@ -148,9 +161,7 @@ public class Ciudad {
         return tramCol;
     }
 
-    /**
-     * En caso de empate devolver el índice menor; si no hay tesoros, devolver 0.
-     */
+    // Devuelve un indice de fila con la cantidad de tesoros mas alto de las filas.
     public int filaConMasTesoros() {
         int[] tesorosPorFila = tesorosPorFila();
         int mayor = 0;
@@ -162,6 +173,7 @@ public class Ciudad {
         return mayor;
     }
 
+    // Devuelve un indice de columna con la cantidad de tesoros mas alto de las columnas.
     public int columnaConMasTesoros() {
         int[] tesorosPorColumna = tesorosPorColumna();
         int mayor = 0;
@@ -173,6 +185,7 @@ public class Ciudad {
         return mayor;
     }
 
+    // muestra el mapa
     public void mostrarMapa() {
         for (int i = 0; i < getFilas(); i++) {
             for (int j = 0; j < getColumnas(); j++) {
@@ -186,6 +199,8 @@ public class Ciudad {
         }
     }
 
+    // Crea otra ciudad con las mismas dimensiones y 
+    // copia las referencias a los sectores de la matriz original.
     public Ciudad clonar() {
         Ciudad copia = new Ciudad(getFilas(), getColumnas());
         for (int i = 0; i < getFilas(); i++) {
@@ -202,6 +217,9 @@ public class Ciudad {
         return copia;
     }
 
+    // Construye una cadena de String con las dimensiones, 
+    // cantidades de tesoros y trampas, celdas transitables y 
+    // filas y columnas con más tesoros.
     public void informeGeneral() {
 
         int[] tesorosFila = tesorosPorFila();
@@ -263,6 +281,8 @@ public class Ciudad {
 
     }
 
+    // Recibe las dimensiones, los porcentajes ingresados 
+    // por el usuario y la cantidad deseada de puntos de inicio.
     public static Ciudad crearCiudadPersonalizada(int filas, int columnas, int tesoros, int trampas, int muros, int cantInicios) {
 
         Ciudad ciudad = new Ciudad(filas, columnas);

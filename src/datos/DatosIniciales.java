@@ -2,10 +2,12 @@ package datos;
 
 import java.util.Random;
 import modelo.*;
-
+// clase auxiliar para generar los datos iniciales del programa
 public final class DatosIniciales {
     private DatosIniciales() {
     }
+    // Es privado porque no necesitamos crear objetos de esta clase.
+    // Sus metodos son estaticos.
 
     /** Datos deterministas; -1 representa muro. */
     public static Ciudad crearCiudad() {
@@ -87,6 +89,9 @@ public final class DatosIniciales {
     public static Expedicion[] crearExpediciones(int cantidad, long semilla) {
         if (cantidad < 0)
             throw new IllegalArgumentException();
+        // ¿Por que utilizamos una semilla fija? 
+        // Para que las pruebas sean reproducibles y 
+        // ambos algoritmos puedan compararse bajo las mismas condiciones.
         Random r = new Random(semilla);
         Expedicion[] datos = new Expedicion[cantidad];
         for (int i = 0; i < cantidad; i++)

@@ -55,12 +55,16 @@ public class Explorador {
         this.trampasEncontradas = trampasEncontradas;
     }
 
-    // metodos propios
+    // A partir de aca, son metodos propios ----------------------
+
+    // Permite actualizar la posición del explorador desde otra clase
     public void cambiarPosicion(int fila, int columna) {
         this.fila = fila;
         this.columna = columna;
     }
 
+    // Incrementa en uno el contador de tesoros y 
+    // suma la recompensa al puntaje acumulado
     public void registrarTesoro(int recompensa) {
         if (recompensa <= 0) {
             throw new UnsupportedOperationException("TO DO registrarTesoro");
@@ -76,6 +80,8 @@ public class Explorador {
 
     }
 
+    // Incrementa en uno el contador de trampas y 
+    // resta la penalización al puntaje acumulado
     public void registrarTrampa(int penalizacion) {
         if (penalizacion <= 0) {
             throw new UnsupportedOperationException("TO DO registrarTrampa");
@@ -90,6 +96,7 @@ public class Explorador {
         setPuntaje(puntajeActual);
     }
 
+    // Setea los contadores y el puntaje en cero
     public void reiniciarResultados() {
 
         setTesorosRecolectados(0);

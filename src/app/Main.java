@@ -81,6 +81,8 @@ public class Main {
         return DatosIniciales.crearExploradores();
     }
 
+    // Lee y valida que el usuario ingrese un numero
+    // entero dentro del rango establecido.
     private static int leerEntero(Scanner teclado, String mensaje, int min, int max) {
         while (true) {
             System.out.println(mensaje);
@@ -100,6 +102,11 @@ public class Main {
     }
 
     // case 3
+    /*
+     * Muestra los exploradores disponibles y permite seleccionar uno.
+     * Despues llama a explorar() y agrega la expedición obtenida a la lista
+     * mediante add().
+     */
     private static void menuExplorar(Scanner teclado, Ciudad ciudad, Explorador[] exploradores,
             ArrayList<Expedicion> expediciones) {
         System.out.println("");
@@ -175,6 +182,7 @@ public class Main {
         if (ciudad == null || explorador == null)
             throw new UnsupportedOperationException("TO DO explorar");
 
+        // Prepara todos los datos para comenzar la exploracion.
         boolean[][] visitadas = new boolean[ciudad.getFilas()][ciudad.getColumnas()];
         int[] contadorVisitadas = new int[1];
 
@@ -183,9 +191,13 @@ public class Main {
 
         long inicio = System.nanoTime();
 
+        // Realizamos la llamada al metodo recursivo.
         int tesoros = explorarDesde(ciudad, explorador, visitadas, explorador.getFila(), explorador.getColumna(),
                 contadorVisitadas);
 
+        // Cuando termina el recorrido, se calcula el tiempo,
+        // muestra las celdas visitadas y
+        // obtiene el puntaje individual de la expedición.
         long tiempo = System.nanoTime() - inicio;
         for (int f = 0; f < ciudad.getFilas(); f++) {
             for (int c = 0; c < ciudad.getColumnas(); c++) {
@@ -203,23 +215,26 @@ public class Main {
         // calcula el puntaje de esta expedición.
         int puntajeExpedicion = explorador.getPuntaje() - puntajeAnterior;
 
-        // guarda el puntaje individual.
+        // guarda el puntaje individual y
+        // devuelve un objeto de tipo Expedicion
         return new Expedicion(idExpedicion, explorador.getId(), tesoros,
                 contadorVisitadas[0], puntajeExpedicion, tiempo);
     }
 
     // case 3 parte 2
+    // metode que realiza la recursividad
     /** El auxiliar debe incluir casos base y cuatro llamadas recursivas. */
     private static int explorarDesde(Ciudad ciudad, Explorador explorador, boolean[][] visitadas, int fila, int columna,
             int[] contadorVisitadas) {
-        
+
         if (ciudad == null || explorador == null
                 || visitadas == null || contadorVisitadas == null) {
             throw new UnsupportedOperationException("TO DO explorarDesde");
         }
-        
+
         int tesorosAlcanzables = 0;
-        
+        // Caso base ocurre cuando la posicion esta fuera del mapa,
+        // contiene un muro o ya fue visitada (devuelve 0)
         if (ciudad.esTransitable(fila, columna) && !visitadas[fila][columna]) {
             visitadas[fila][columna] = true;
             contadorVisitadas[0]++;
@@ -356,11 +371,13 @@ public class Main {
 
         int tesoros = leerEntero(teclado, "Porcentaje de tesoros (0-100): ", 0, 100);
 
-        int trampas = leerEntero(teclado, "Porcentaje de trampas (0-" + (100 - tesoros) + "): ", 0, 100-tesoros);
+        int trampas = leerEntero(teclado, "Porcentaje de trampas (0-" + (100 - tesoros) + "): ", 0, 100 - tesoros);
 
-        int muros = leerEntero(teclado, "Porcentaje de muros (0-" + (100 - tesoros - trampas) + "): ", 0, 100-tesoros-trampas);
+        int muros = leerEntero(teclado, "Porcentaje de muros (0-" + (100 - tesoros - trampas) + "): ", 0,
+                100 - tesoros - trampas);
 
-        Ciudad nuevaCiudad = Ciudad.crearCiudadPersonalizada(filas, columnas, tesoros, trampas, muros, exploradores.length);
+        Ciudad nuevaCiudad = Ciudad.crearCiudadPersonalizada(filas, columnas, tesoros, trampas, muros,
+                exploradores.length);
         Ciudad.ubicarExploradores(nuevaCiudad, exploradores);
 
         System.out.println("Ciudad creada correctamente.");
